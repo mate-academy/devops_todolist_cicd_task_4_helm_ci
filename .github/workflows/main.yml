@@ -4,13 +4,13 @@ run-name: ${{ github.actor }} - ${{ github.ref_name }} - ${{ github.sha }}
 
 on:
   push:
-    branches: ["your_name"]
+    branches: ["newline"]
   pull_request:
-    branches: ["your_name"]
+    branches: ["newline"]
 
 env:
   PythonVersion: 3.8
-  DockerImageName: your-dockerhub-repo-name
+  DockerImageName: mate-ci
 
 jobs:
   python-ci:
@@ -56,9 +56,15 @@ jobs:
           name: python-artifacts
           path: .
 
+      - name: Upload helm artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: helm-artifacts
+          path: ./kube2py
+
   docker-ci:
     runs-on: ubuntu-latest
-    if: ${{ github.ref_name == 'your_name' }}
+    if: ${{ github.ref_name == 'newline' }}
     needs: python-ci
     steps:
       - name: Download python artifacts
